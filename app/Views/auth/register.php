@@ -108,7 +108,7 @@
 </head>
 <body>
 <div class="logo-container">
-      <img src="https://storage.googleapis.com/a1aa/image/a9592e7a-cccc-46a8-157c-3bdf2411c4e1.jpg" alt="Postify logo with a smiling face emoji in orange color" class="logo-img" />
+      <img src="<?= base_url('assests/smile.png')?>" class="logo-img" />
       <span class="logo-text">Postify</span>
     </div>
 

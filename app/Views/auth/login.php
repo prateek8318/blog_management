@@ -109,6 +109,7 @@
 <body>
     
 <div class="logo-container"> 
+  <img src="<?= base_url('assests/smile.png')?>" class="logo-img" />
       <span class="logo-text">Postify</span>
     </div>
     <div class="container">

@@ -29,11 +29,12 @@
       gap: 8px;
       margin-bottom: 12px;
     }
-    .logo i {
-      font-style: normal;
-      font-weight: 900;
-      font-size: 1.25rem;
-    }
+    .logo-img {
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+    user-select: none;
+  }
     .author-label {
       font-size: 1rem;
       margin: 0;
@@ -96,7 +97,7 @@
   <body>
   <header>
     <div class="logo">
-      <i class="far fa-smile" aria-hidden="true"></i>
+      <img src="<?= base_url('assests/smile.png')?>" class="logo-img" />
       <h1>Postify</h1>
     </div>
     <p class="author-label">Author</p>

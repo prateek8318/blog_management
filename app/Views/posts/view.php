@@ -44,6 +44,7 @@
     </style>
 </head>
 <body>
+    
     <h1 class="logo">Postify</h1>
     <main>
         <h1><?= esc($post['title']) ?></h1>

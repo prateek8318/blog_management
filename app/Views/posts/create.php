@@ -39,10 +39,12 @@
       font-size: 1.25rem;
       user-select: none;
     }
-    .logo .icon {
-      font-size: 1.875rem;
-      line-height: 1;
-    }
+    .logo-img {
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+    user-select: none;
+  }
     nav {
       display: flex;
       gap: 24px;
@@ -118,13 +120,12 @@
 
 #content-container {
   width: 100%;
- /* You can change this value to adjust height */
 }
 
 #content {
   width: 100%;
   height: 100%;
-  box-sizing: border-box; /* Ensure padding and border are included in size */
+  box-sizing: border-box; 
   padding: 16px;
   font-size: 0.875rem;
   color: #4A4A4A;
@@ -180,7 +181,8 @@
 <body>
 <div class="container" role="main" aria-label="Postify editor">
   <header>
-    <div class="logo" aria-label="Postify logo">
+    <div class="logo">
+      <img src="<?= base_url('assests/smile.png')?>" class="logo-img" />
       <div>Postify</div>
     </div>
     <nav aria-label="Post actions">

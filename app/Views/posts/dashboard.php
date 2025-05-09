@@ -33,9 +33,12 @@
       font-size: 18px;
       user-select: none;
     }
-    .logo i {
-      font-size: 20px;
-    }
+    .logo-img {
+    width: 32px;
+    height: 32px;
+    margin-right: 8px;
+    user-select: none;
+  }
     .btn {
       display: inline-flex;
       align-items: center;
@@ -108,7 +111,7 @@
 <div class="container">
     <header>
         <div class="logo">
-            <i class="fas fa-smile"></i>
+            <img src="<?= base_url('assests/smile.png')?>" class="logo-img" />
             <span>Postify</span>
       </div>
       <a href="<?= base_url('posts/create') ?>" class="btn">Create New Post</a>
