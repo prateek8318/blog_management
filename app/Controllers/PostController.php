@@ -3,23 +3,28 @@
 namespace App\Controllers;
 use App\Models\PostModel;
 use App\Models\UserModel;
+use App\Libraries\htmlpurifier;
+use HTMLPurifier_Config;
+
 
 class PostController extends BaseController
 {
     public function homepage()
     {
+         $userId = session()->get('user_id'); 
         $postModel = new PostModel();
         $builder = $postModel->select('posts.*, users.username')
-            ->join('users', 'users.id = posts.user_id')
-            ->orderBy('created_at', 'DESC');
-    
-        $query = $builder->get();  // Run query manually
+        ->join('users', 'users.id = posts.user_id')
+        ->where('posts.user_id', $userId) 
+        ->orderBy('posts.created_at', 'DESC');
+
+    $query = $builder->get();
     
         if (!$query) {
             $db = \Config\Database::connect();
             $error = $db->error();
             log_message('error', 'Database error on homepage(): ' . $error['message']);
-            $data['posts'] = []; // fallback empty array
+            $data['posts'] = []; 
         } else {
             $data['posts'] = $query->getResultArray();
         }
@@ -28,13 +33,18 @@ class PostController extends BaseController
     }
     public function index()
     {
+    
+    
         return redirect()->to('/posts');
     }
     public function dashboard()
     {
+        $userId = session()->get('user_id');
         $postModel = new PostModel();
-        $data['posts'] = $postModel->select('posts.*, users.username')
+        $data['posts'] = $postModel
+        ->select('posts.*, users.username')
         ->join('users', 'users.id = posts.user_id', 'left')
+        ->where('posts.user_id', $userId) 
         ->orderBy('posts.created_at', 'DESC')
         ->findAll();
         return view('posts/dashboard', $data);
@@ -47,6 +57,9 @@ class PostController extends BaseController
 
     public function store()
     {
+         $config = \HTMLPurifier_Config::createDefault();
+    $purifier = new \HTMLPurifier($config);
+
         dd($this->request->getPost());
         $postModel = new PostModel();
         $postModel->save([
@@ -61,6 +74,7 @@ class PostController extends BaseController
 
     public function edit($id)
     {
+        
         $postModel = new PostModel();
         $data['post'] = $postModel->find($id);
         return view('posts/edit', $data);
@@ -68,6 +82,9 @@ class PostController extends BaseController
 
     public function update($id)
 {
+
+    $config = \HTMLPurifier_Config::createDefault();
+    $purifier = new \HTMLPurifier($config);
     $postModel = new \App\Models\PostModel();
 
     $data = [
@@ -78,7 +95,8 @@ class PostController extends BaseController
 
     $postModel->update($id, $data);
 
-    return redirect()->to('/posts')->with('message', 'Post updated successfully!');
+    return redirect()->to('/posts');
+
 }
     public function delete($id)
     {
@@ -98,12 +116,17 @@ class PostController extends BaseController
         return view('posts/view', ['post' => $post]);
     }
 
-    public function author($authorName)
-    {
-        $postModel = new PostModel();
-        $data['posts'] = $postModel->where('author', urldecode($authorName))->findAll();
-        $data['author'] = $authorName;
+   public function author($authorName)
+{
+    $config = \HTMLPurifier_Config::createDefault();
+    $purifier = new \HTMLPurifier($config);
 
-        return view('author', $data);
-    }
+    $cleanName = $purifier->purify(urldecode($authorName));
+
+    $postModel = new PostModel();
+    $data['posts'] = $postModel->where('author', $cleanName)->findAll();
+    $data['author'] = $cleanName;
+
+    return view('author', $data);
+}
 }

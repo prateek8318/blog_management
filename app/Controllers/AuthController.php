@@ -48,7 +48,6 @@ if ($user && password_verify($password, $user['password'])) {
         if ($userModel->insert($data)) {
             return redirect()->to('auth/login')->with('success', 'Registration successful!');
         } else {
-            // Debug errors
             $errors = $userModel->errors();
             log_message('error', 'Registration failed: ' . json_encode($errors));
             return redirect()->back()->with('error', 'Registration failed. Please try again.');
