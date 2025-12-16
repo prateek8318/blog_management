@@ -34,7 +34,6 @@ class PostController extends BaseController
     public function index()
     {
     
-    
         return redirect()->to('/posts');
     }
     public function dashboard()
@@ -57,10 +56,8 @@ class PostController extends BaseController
 
     public function store()
     {
-         $config = \HTMLPurifier_Config::createDefault();
-    $purifier = new \HTMLPurifier($config);
-
-        dd($this->request->getPost());
+        $config = \HTMLPurifier_Config::createDefault();
+        $purifier = new \HTMLPurifier($config);
         $postModel = new PostModel();
         $postModel->save([
             'title' => $this->request->getPost('title'),
@@ -82,10 +79,6 @@ class PostController extends BaseController
 
     public function update($id)
 {
-
-    $config = \HTMLPurifier_Config::createDefault();
-    $purifier = new \HTMLPurifier($config);
-    $postModel = new \App\Models\PostModel();
 
     $data = [
         'title'   => $this->request->getPost('title'),
